@@ -61,7 +61,7 @@ Open http://127.0.0.1:5001. The local scheduler runs with the app when `RUN_SCHE
 1. Create a Google Cloud project and enable the Gmail API.
 2. Configure the OAuth consent screen for your own testing account.
 3. Create an OAuth Client ID of type **Web application**.
-4. Add this authorised redirect URI: `http://127.0.0.1:5001/auth/google/callback`.
+4. Add this authorised redirect URI: `http://127.0.0.1:5002/auth/google/callback`.
 5. Add `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` to `.env`.
 6. Restart the app and choose **Settings → Connect Gmail**.
 
@@ -70,7 +70,7 @@ Scopes requested: `openid`, `email`, and `gmail.send`. Google may require app ve
 ### Outlook / Microsoft 365
 
 1. Register an app in Microsoft Entra admin center.
-2. Add a Web redirect URI: `http://127.0.0.1:5001/auth/microsoft/callback`.
+2. Add a Web redirect URI: `http://127.0.0.1:5002/auth/microsoft/callback`.
 3. Create a client secret and configure the supported account types you need.
 4. Add `MICROSOFT_CLIENT_ID` and `MICROSOFT_CLIENT_SECRET` to `.env`.
 5. Choose **Settings → Connect Outlook**.
@@ -151,5 +151,5 @@ uvicorn app.main:app --reload --port 5001
 python -m app.worker
 
 # Health check
-curl http://127.0.0.1:5001/health
+curl http://127.0.0.1:5002/health
 ```
